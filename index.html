@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS 20 Topshiriq | Full Version</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #6366f1; --secondary: #a855f7; --bg: #f8fafc; 
+            --card-bg: #ffffff; --text-main: #1e293b; --accent: #f1f5f9; --success: #22c55e;
+        }
+
+        body { 
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--text-main); font-family: 'Inter', sans-serif;
+            margin: 0; padding: 40px 20px; min-height: 100vh;
+        }
+
+        .container { max-width: 1100px; margin: auto; }
+        
+        .header-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .back-link { text-decoration: none; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 5px; }
+
+        h1 { 
+            text-align: center; font-size: 2.2rem; font-weight: 800;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+
+        .section { 
+            background: var(--card-bg); padding: 25px; border-radius: 20px; 
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); border: 1px solid rgba(255,255,255,0.8);
+            display: flex; flex-direction: column; transition: 0.3s;
+        }
+
+        .section:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+
+        h3 { margin: 0 0 15px 0; font-size: 1.1rem; color: var(--primary); border-bottom: 1px solid var(--accent); padding-bottom: 10px; }
+
+        input { 
+            width: 100%; padding: 12px; border: 2px solid var(--accent); border-radius: 10px; 
+            margin-bottom: 10px; box-sizing: border-box; font-size: 14px;
+        }
+
+        input:focus { outline: none; border-color: var(--primary); }
+
+        button { 
+            padding: 10px 15px; background: var(--primary); color: white; border: none; 
+            border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; font-size: 13px;
+        }
+
+        button:hover { background: var(--secondary); }
+
+        .result { 
+            margin-top: 15px; padding: 12px; background: var(--accent); border-radius: 10px;
+            font-size: 0.85rem; word-break: break-all; border-left: 4px solid var(--primary); min-height: 20px;
+        }
+
+        /* Signup form styling */
+        .full-width { grid-column: 1 / -1; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        @media (max-width: 768px) { .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-nav">
+        <a href="profil.html" class="back-link">← Profilga qaytish</a>
+        <span>Muhammadumar Portfolio</span>
+    </div>
+
+    <h1>JS Amaliy Mashg'ulotlar (1-20)</h1>
+
+    <div class="grid">
+        <div class="section">
+            <h3>1. Reverse String</h3>
+            <input type="text" id="in1" placeholder="Matn yozing...">
+            <button onclick="f1()">Teskari qilish</button>
+            <div id="res1" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>2. 3- va 4-belgilar</h3>
+            <input type="text" id="in2" placeholder="Kamida 4 ta belgi...">
+            <button onclick="f2()">Ajratish</button>
+            <div id="res2" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>3. Case Toggle</h3>
+            <input type="text" id="in3" placeholder="matn yoki MATN">
+            <button onclick="f3()">O'zgartirish</button>
+            <div id="res3" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>4. Substring Index</h3>
+            <input type="text" id="in4_1" placeholder="Asosiy matn">
+            <input type="text" id="in4_2" placeholder="Qidirilayotgan so'z">
+            <button onclick="f4()">Topish</button>
+            <div id="res4" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>5. Maxsus belgilar soni</h3>
+            <input type="text" id="in5" placeholder="Salom! @# 123">
+            <button onclick="f5()">Hisoblash</button>
+            <div id="res5" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>6. Takrorlangan harflar</h3>
+            <input type="text" id="in6" placeholder="Masalan: dasturlash">
+            <button onclick="f6()">Tekshirish</button>
+            <div id="res6" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>7. Array yaratish</h3>
+            <input type="text" id="in7" placeholder="Sonlarni vergul bilan: 1,2,3">
+            <button onclick="f7()">Ko'rsatish</button>
+            <div id="res7" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>8. Oxirgi element (Popup)</h3>
+            <input type="text" id="in8" placeholder="a, b, c">
+            <button onclick="f8()">Alertda ko'rish</button>
+            <div id="res8" class="result">Natija alertda chiqadi</div>
+        </div>
+
+        <div class="section">
+            <h3>9. 10-belgi (Popup)</h3>
+            <input type="text" id="in9" placeholder="Matn kiriting...">
+            <button onclick="f9()">Tekshirish</button>
+            <div id="res9" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>10. Massivlarni birlashtirish</h3>
+            <input type="text" id="in10_1" placeholder="1,2,3">
+            <input type="text" id="in10_2" placeholder="4,5,6">
+            <button onclick="f10()">Birlashtirish</button>
+            <div id="res10" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>11. Max va Min topish</h3>
+            <input type="text" id="in11" placeholder="5, 12, 8, 1, 99">
+            <button onclick="f11()">Topish</button>
+            <div id="res11" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>12. Splice (Element qo'shish)</h3>
+            <input type="text" id="in12" placeholder="Indeksni kiriting (0-2)">
+            <button onclick="f12()">'Yangi' so'zini qo'shish</button>
+            <div id="res12" class="result">Asl: [Olma, Banan, Anor]</div>
+        </div>
+
+        <div class="section">
+            <h3>13. String -> Array</h3>
+            <input type="text" id="in13" placeholder="JavaScript zo'r til">
+            <button onclick="f13()">Bo'shliq bo'yicha bo'lish</button>
+            <div id="res13" class="result"></div>
+        </div>
+
+        <div class="section">
+            <h3>19-20. Obyektlar (Person)</h3>
+            <input type="text" id="in19_n" placeholder="Ism">
+            <input type="number" id="in19_a" placeholder="Yosh">
+            <button onclick="f19()">Yaratish va Loop qilish</button>
+            <div id="res19" class="result"></div>
+        </div>
+
+        <div class="section full-width">
+            <h3>14-18. Signup Form & Validation</h3>
+            <form id="vForm" class="form-grid">
+                <div>
+                    <label style="font-size: 12px; font-weight: bold;">Email:</label>
+                    <input type="text" id="vEmail" placeholder="test@mail.com">
+                </div>
+                <div>
+                    <label style="font-size: 12px; font-weight: bold;">Telefon:</label>
+                    <input type="text" id="vPhone" placeholder="Faqat raqamlar">
+                </div>
+                <div class="btn-group" style="grid-column: 1 / -1;">
+                    <button type="submit">Submit (Jo'natish)</button>
+                    <button type="reset" style="background: #94a3b8;">Reset</button>
+                </div>
+            </form>
+            <div id="resForm" class="result" style="display:none; border-left-color: var(--success);"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 1
+    function f1() {
+        let s = document.getElementById('in1').value;
+        document.getElementById('res1').innerText = s.split('').reverse().join('');
+    }
+    // 2
+    function f2() {
+        let s = document.getElementById('in2').value;
+        document.getElementById('res2').innerText = s.length >= 4 ? `3: ${s[2]}, 4: ${s[3]}` : "Kamida 4 ta harf!";
+    }
+    // 3
+    let isUp = true;
+    function f3() {
+        let i = document.getElementById('in3');
+        i.value = isUp ? i.value.toUpperCase() : i.value.toLowerCase();
+        isUp = !isUp;
+        document.getElementById('res3').innerText = "O'zgardi!";
+    }
+    // 4
+    function f4() {
+        let m = document.getElementById('in4_1').value;
+        let s = document.getElementById('in4_2').value;
+        let idx = m.indexOf(s);
+        document.getElementById('res4').innerText = idx !== -1 ? "Indeks: " + idx : "Topilmadi";
+    }
+    // 5
+    function f5() {
+        let s = document.getElementById('in5').value;
+        let count = (s.match(/[^a-zA-Z0-9\s]/g) || []).length;
+        document.getElementById('res5').innerText = "Soni: " + count;
+    }
+    // 6
+    function f6() {
+        let s = document.getElementById('in6').value;
+        let r = []; let obj = {};
+        for(let char of s) { obj[char] = (obj[char] || 0) + 1; }
+        for(let key in obj) { if(obj[key] > 1) r.push(key); }
+        document.getElementById('res6').innerText = "Takrorlanganlar: " + (r.join(', ') || "Yo'q");
+    }
+    // 7
+    function f7() {
+        let s = document.getElementById('in7').value;
+        let arr = s.split(',').map(x => x.trim());
+        document.getElementById('res7').innerText = "Sizning massivingiz: " + JSON.stringify(arr);
+    }
+    // 8
+    function f8() {
+        let arr = document.getElementById('in8').value.split(',');
+        alert("Oxirgi element: " + arr[arr.length - 1].trim());
+    }
+    // 9
+    function f9() {
+        let s = document.getElementById('in9').value;
+        if(s.length >= 10) alert("10-belgi: " + s[9]);
+        else document.getElementById('res9').innerText = "Matn 10 tadan kam!";
+    }
+    // 10
+    function f10() {
+        let a = document.getElementById('in10_1').value.split(',');
+        let b = document.getElementById('in10_2').value.split(',');
+        document.getElementById('res10').innerText = [...a, ...b].join(', ');
+    }
+    // 11
+    function f11() {
+        let n = document.getElementById('in11').value.split(',').map(Number);
+        document.getElementById('res11').innerText = `Max: ${Math.max(...n)}, Min: ${Math.min(...n)}`;
+    }
+    // 12
+    function f12() {
+        let arr = ["Olma", "Banan", "Anor"];
+        let idx = parseInt(document.getElementById('in12').value) || 0;
+        arr.splice(idx, 0, "Yangi");
+        document.getElementById('res12').innerText = "Natija: " + arr.join(', ');
+    }
+    // 13
+    function f13() {
+        let s = document.getElementById('in13').value;
+        document.getElementById('res13').innerText = JSON.stringify(s.split(' '));
+    }
+    // 14-18
+    document.getElementById('vForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let email = document.getElementById('vEmail').value;
+        let phone = document.getElementById('vPhone').value;
+        let out = document.getElementById('resForm');
+
+        if(!email.includes('@')) { alert("Email xato!"); return; }
+        if(!/^\d+$/.test(phone)) { alert("Telefonda faqat raqam bo'lsin!"); return; }
+
+        out.style.display = "block";
+        out.innerHTML = `<strong>Ma'lumot qabul qilindi:</strong><br>Email: ${email}<br>Tel: ${phone}`;
+    });
+    // 19-20
+    function f19() {
+        let person = {
+            ism: document.getElementById('in19_n').value || "Noma'lum",
+            yosh: document.getElementById('in19_a').value || 0,
+            kasbi: "Dasturchi"
+        };
+        let txt = "";
+        for(let key in person) { txt += `${key}: ${person[key]} | `; }
+        document.getElementById('res19').innerText = txt;
+    }
+</script>
+</body>
+</html>
